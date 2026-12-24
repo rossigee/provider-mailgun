@@ -154,10 +154,8 @@ func (c *mailgunClient) DeleteTemplate(ctx context.Context, domain, name string)
 		return fmt.Errorf("failed to delete template: %w", err)
 	}
 
-	var result interface{}
-	if err := c.handleResponse(resp, &result); err != nil {
-		// Many DELETE endpoints return empty responses, so we ignore parse errors
-		return nil
+	if err := c.handleResponse(resp, nil); err != nil {
+		return err
 	}
 
 	return nil

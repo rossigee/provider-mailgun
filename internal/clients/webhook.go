@@ -78,7 +78,7 @@ func (c *mailgunClient) CreateWebhook(ctx context.Context, domain string, webhoo
 
 // GetWebhook retrieves a webhook from Mailgun
 func (c *mailgunClient) GetWebhook(ctx context.Context, domain, eventType string) (*webhooktypes.WebhookObservation, error) {
-	path := fmt.Sprintf("/domains/%s/webhooks/%s", domain, eventType)
+	path := fmt.Sprintf("/domains/%s/webhooks/%s", url.PathEscape(domain), url.PathEscape(eventType))
 	resp, err := c.makeRequest(ctx, "GET", path, nil)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to get webhook")
@@ -112,7 +112,7 @@ func (c *mailgunClient) UpdateWebhook(ctx context.Context, domain, eventType str
 	}
 
 	body := strings.NewReader(createFormData(params))
-	path := fmt.Sprintf("/domains/%s/webhooks/%s", domain, eventType)
+	path := fmt.Sprintf("/domains/%s/webhooks/%s", url.PathEscape(domain), url.PathEscape(eventType))
 	resp, err := c.makeRequest(ctx, "PUT", path, body)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to update webhook")
@@ -134,7 +134,7 @@ func (c *mailgunClient) UpdateWebhook(ctx context.Context, domain, eventType str
 
 // DeleteWebhook deletes a webhook from Mailgun
 func (c *mailgunClient) DeleteWebhook(ctx context.Context, domain, eventType string) error {
-	path := fmt.Sprintf("/domains/%s/webhooks/%s", domain, eventType)
+	path := fmt.Sprintf("/domains/%s/webhooks/%s", url.PathEscape(domain), url.PathEscape(eventType))
 	resp, err := c.makeRequest(ctx, "DELETE", path, nil)
 	if err != nil {
 		return errors.Wrap(err, "failed to delete webhook")

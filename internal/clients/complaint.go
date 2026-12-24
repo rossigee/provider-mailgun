@@ -76,11 +76,8 @@ func (c *mailgunClient) DeleteComplaint(ctx context.Context, domain, address str
 		return fmt.Errorf("failed to delete complaint: %w", err)
 	}
 
-	// For DELETE operations, we usually don't need to parse the response
-	var result interface{}
-	if err := c.handleResponse(resp, &result); err != nil {
-		// Many DELETE endpoints return empty responses, so we ignore parse errors
-		return nil
+	if err := c.handleResponse(resp, nil); err != nil {
+		return err
 	}
 
 	return nil

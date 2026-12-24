@@ -215,7 +215,7 @@ func (c *mailgunClient) UpdateDomain(ctx context.Context, name string, domain *d
 // DeleteDomain deletes a domain from Mailgun. The v4 Domains API does not
 // expose DELETE, so we use the legacy /v3 endpoint.
 func (c *mailgunClient) DeleteDomain(ctx context.Context, name string) error {
-	path := fmt.Sprintf("/v3/domains/%s", name)
+	path := fmt.Sprintf("/domains/%s", url.PathEscape(name))
 	resp, err := c.makeRequest(ctx, "DELETE", path, nil)
 	if err != nil {
 		return errors.Wrap(err, "failed to delete domain")

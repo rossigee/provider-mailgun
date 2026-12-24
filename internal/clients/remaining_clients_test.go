@@ -465,6 +465,22 @@ func TestErrorHandling(t *testing.T) {
 				return err
 			},
 		},
+		{
+			name:       "DeleteBounce surfaces HTTP 404",
+			statusCode: 404,
+			response:   `{"message":"Address not found"}`,
+			operation: func(client Client) error {
+				return client.DeleteBounce(context.Background(), "example.com", "gone@example.com")
+			},
+		},
+		{
+			name:       "DeleteTemplate surfaces HTTP 500",
+			statusCode: 500,
+			response:   `{"message":"Internal Server Error"}`,
+			operation: func(client Client) error {
+				return client.DeleteTemplate(context.Background(), "example.com", "missing")
+			},
+		},
 	}
 
 	for _, tt := range tests {

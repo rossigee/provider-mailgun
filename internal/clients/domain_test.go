@@ -597,7 +597,7 @@ func TestDeleteDomain(t *testing.T) {
 
 			config := &Config{
 				APIKey:     "test-key",
-				BaseURL:    server.URL,
+				BaseURL:    server.URL + "/v3",
 				V4BaseURL:  server.URL + "/v4",
 				HTTPClient: &http.Client{},
 			}

@@ -19,6 +19,7 @@ package clients
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -72,8 +73,7 @@ func (c *mailgunClient) CreateSMTPCredential(ctx context.Context, domain string,
 		return nil, newAPIError(resp)
 	}
 
-	// Read response body
-	responseBody, err := io.ReadAll(resp.Body)
+	responseBody, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if err != nil {
 		return nil, fmt.Errorf("failed to read response body: %w", err)
 	}
@@ -172,7 +172,10 @@ func (c *mailgunClient) UpdateSMTPCredential(ctx context.Context, domain, login 
 
 	var result SMTPCredential
 	if err := c.handleResponse(resp, &result); err != nil {
-		// Some endpoints return empty response on success, so we handle that
+		var apiErr *APIError
+		if errors.As(err, &apiErr) {
+			return nil, err
+		}
 		return convertSMTPCredentialToObservation(&SMTPCredential{
 			Login: login,
 			State: "active",
@@ -191,11 +194,8 @@ func (c *mailgunClient) DeleteSMTPCredential(ctx context.Context, domain, login 
 		return fmt.Errorf("failed to delete SMTP credential: %w", err)
 	}
 
-	// For DELETE operations, we usually don't need to parse the response
-	var result interface{}
-	if err := c.handleResponse(resp, &result); err != nil {
-		// Many DELETE endpoints return empty responses, so we ignore parse errors
-		return nil
+	if err := c.handleResponse(resp, nil); err != nil {
+		return err
 	}
 
 	return nil

@@ -11,7 +11,7 @@ A Crossplane v2 provider for managing Mailgun resources with complete namespace 
 
 ## Container Registry
 
-- **Primary**: `ghcr.io/rossigee/provider-mailgun:v0.23.3`
+- **Primary**: `ghcr.io/rossigee/provider-mailgun:v0.23.6`
 
 ## Overview
 
@@ -38,7 +38,7 @@ A Crossplane v2 provider for managing Mailgun resources including domains, maili
 ### Installation
 
 ```bash
-kubectl crossplane install provider ghcr.io/rossigee/provider-mailgun:v0.23.3
+kubectl crossplane install provider ghcr.io/rossigee/provider-mailgun:v0.23.6
 ```
 
 ### Configuration
